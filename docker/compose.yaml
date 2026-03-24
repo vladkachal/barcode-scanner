@@ -1,0 +1,12 @@
+name: barcode-scanner-dev
+
+services:
+  bot:
+    build:
+      context: ../
+      dockerfile: ./docker/Dockerfile
+    env_file:
+      - ../.env
+    volumes:
+      - ../:/app
+    command: python -m src.bot.telegram.main
